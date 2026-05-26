@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEV.CODE – Course Fees Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 20px;
+  }
+
+  .poster {
+    width: 560px;
+    background: #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(99,102,241,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(236,72,153,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+
+  .brand-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-icon svg { width: 22px; height: 22px; fill: #fff; }
+
+  .brand-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .brand-name span { color: #818cf8; }
+
+  .header-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    position: relative; z-index: 1;
+  }
+  .header-title .highlight {
+    background: linear-gradient(90deg, #818cf8, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .discount-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-top: 14px;
+    position: relative; z-index: 1;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 15px rgba(239,68,68,0.4);
+  }
+  .discount-badge .pct {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  /* Course Table */
+  .body { padding: 32px 40px 24px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 16px;
+  }
+
+  .course-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .course-row {
+    display: flex;
+    align-items: center;
+    background: #f8f7ff;
+    border: 1.5px solid #ede9fe;
+    border-radius: 14px;
+    padding: 14px 18px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .course-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #6366f1, #ec4899);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .course-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+
+  .course-name {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #1e1b4b;
+    flex: 1;
+  }
+
+  .price-group {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .price-original {
+    font-size: 12px;
+    color: #94a3b8;
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
+  .price-discounted {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #6366f1;
+  }
+
+  .tag-new {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: #dcfce7;
+    color: #16a34a;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Offer bar */
+  .offer-bar {
+    margin: 20px 0 0;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 1.5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .offer-bar .icon { font-size: 22px; }
+  .offer-bar p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #78350f;
+    line-height: 1.4;
+  }
+  .offer-bar p span { font-weight: 800; color: #b45309; }
+
+  /* CTA */
+  .cta-section { padding: 20px 40px 30px; }
+
+  .register-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+    color: #fff;
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 30px rgba(99,102,241,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .register-btn::after {
+    content: ' →';
+    font-size: 18px;
+  }
+  .register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(99,102,241,0.55);
+  }
+
+  /* Contact footer */
+  .footer {
+    background: #1e1b4b;
+    padding: 20px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #c7d2fe;
+    font-weight: 500;
+  }
+  .contact-item .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #818cf8, #ec4899);
+    flex-shrink: 0;
+  }
+  .contact-item a {
+    color: #c7d2fe;
+    text-decoration: none;
+  }
+  .contact-item a:hover { color: #fff; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+      </div>
+      <div class="brand-name">DEV<span>.</span>CODE</div>
+    </div>
+    <div class="header-title">
+      Course Fees<br><span class="highlight">Structure 2026</span>
+    </div>
+    <div class="discount-badge">
+      🔥 <span class="pct">50%</span> OFF — Limited Time Offer!
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="body">
+    <div class="section-label">Available Courses</div>
+    <div class="course-list">
+
+      <div class="course-row">
+        <div class="course-icon" style="background:#eef2ff;">☕</div>
+        <div class="course-name">Java <span class="tag-new">Popular</span></div>
+        <div class="price-group">
+          <div class="price-original">₹5,999/-</div>
+          <div class="price-discounted">₹2,999/-</div>
+        </div>
+      </div>
+
+      <div class="course-row">
+        <div class="course-icon" style="background:#f0fdf4;">🐍</div>
+        <div class="course-name">Python</div>
+        <div class="price-group">
+          <div class="price-original">₹4,500/-</div>
+          <div class="price-discounted">₹2,250/-</div>
+        </div>
+      </div>
+
+      <div class="course-row">
+        <div class="course-icon" style="background:#fff7ed;">🌐</div>
+        <div class="course-name">HTML & CSS</div>
+        <div class="price-group">
+          <div class="price-original">₹4,000/-</div>
+          <div class="price-discounted">₹2,000/-</div>
+        </div>
+      </div>
+
+      <div class="course-row">
+        <div class="course-icon" style="background:#fdf2f8;">⚡</div>
+        <div class="course-name">C++</div>
+        <div class="price-group">
+          <div class="price-original">₹3,500/-</div>
+          <div class="price-discounted">₹1,750/-</div>
+        </div>
+      </div>
+
+      <div class="course-row">
+        <div class="course-icon" style="background:#f0f9ff;">💻</div>
+        <div class="course-name">C Programming</div>
+        <div class="price-group">
+          <div class="price-original">₹3,000/-</div>
+          <div class="price-discounted">₹1,500/-</div>
+        </div>
+      </div>
+
+      <div class="course-row">
+        <div class="course-icon" style="background:#fefce8;">🧠</div>
+        <div class="course-name">DSA <span class="tag-new">Hot</span></div>
+        <div class="price-group">
+          <div class="price-original">₹5,500/-</div>
+          <div class="price-discounted">₹2,750/-</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="offer-bar">
+      <div class="icon">⏳</div>
+      <p>Hurry! <span>50% discount</span> valid for a limited period only. Enroll today and kickstart your coding journey!</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <a class="register-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfnMwqJ3srJBsC6aeZBZTOxwMr9lNaPv75PiOPt0cMkPUeu9Q/viewform?usp=publish-editor" target="_blank">
+      Register Now
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="contact-item">
+      <div class="dot"></div>
+      📞 8252645378
+    </div>
+    <div class="contact-item">
+      <div class="dot"></div>
+      <a href="mailto:Priyaprasad4520@gmail.com">Priyaprasad4520@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="dot"></div>
+      <a href="https://priyaprasad.online" target="_blank">priyaprasad.online</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
